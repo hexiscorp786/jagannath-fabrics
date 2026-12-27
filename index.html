@@ -3552,7 +3552,8 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
   const App = () => {
     const [route, setRouteRaw] = React.useState(() => (() => {
       try {
-        return localStorage.getItem("jf_route") || "home";
+        const n = performance.getEntriesByType("navigation")[0];
+        return n && n.type === "reload" && sessionStorage.getItem("jf_route") || "home";
       } catch (_) {
         return "home";
       }
@@ -3562,7 +3563,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
     const setRoute = r => {
       setRouteRaw(r);
       try {
-        localStorage.setItem("jf_route", r);
+        sessionStorage.setItem("jf_route", r);
       } catch (_) {}
       window.scrollTo({
         top: 0,
