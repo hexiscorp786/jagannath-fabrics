@@ -1,6 +1,6 @@
 /* Real-fabric additions for jagannathfabrics.com */
 {const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];const DATA=window.JFDATA;
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,big=r=>`img/${r.toLowerCase()}.webp`,sm=r=>`img/${r.toLowerCase()}-s.webp`,by=Object.fromEntries(DATA.map(d=>[d.r,d]));
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,big=r=>`${JFBASE}img/${r.toLowerCase()}.webp`,sm=r=>`${JFBASE}img/${r.toLowerCase()}-s.webp`,by=Object.fromEntries(DATA.map(d=>[d.r,d]));
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const load=u=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src=u});
 function gl2(cv,vs,fs){const g=cv.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:true});if(!g)return null;const p=g.createProgram();
